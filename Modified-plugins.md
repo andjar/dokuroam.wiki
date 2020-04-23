@@ -83,3 +83,14 @@ Also, we want to show the key (line 94);
 ```php
 @define('ABBRV_TYPE','key');// may be year/x-abbrv/key/none/index/keys-index
 ```
+
+## Keep the sidebar when editor is open
+To keep the sidebar visible when in editing mode, set return to true in lib/tpl/bootstrap3/Template.php line 615:
+
+```php
+case 'showSidebar':
+
+                if ($ACT !== 'show') {
+                    return true;
+                }
+```
