@@ -1,0 +1,39 @@
+# userall.css
+```css
+#dokuwiki__aside{
+    position: sticky;
+    top: 75px;
+    bottom: 0;
+    overflow: auto;
+}
+
+.dw-sidebar-content legend {
+    display: none;
+}
+
+.dokuwiki div.wrap_todohide{
+    display: none;
+}
+
+.dokuwiki div.plugin_include_content div.wrap_exclude p{
+    display: none;
+}
+
+.dokuwiki div.plugin_include_content div.wrap_exclude:after{
+    content: "...";
+}
+
+.dokuwiki div.plugin_include_content div.wrap_exclude_totally{
+    display: none;
+}
+```
+
+#### WRAP elements
+You can use 
+```
+<WRAP exclude>
+Some text
+</WRAP>
+```
+
+to avoid the text from showing up in transclusions. The text is replaced by a simple "...". To hide it completely, use exclude_totally instead.
