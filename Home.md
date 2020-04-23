@@ -20,4 +20,4 @@ This project builds upon several plugins:
 * todo
 * wrap
 
-The starred (\*) plugins have been [[modified|modified_plugins]].
+The starred (\*) plugins have been [[modified|Modified plugins]].
