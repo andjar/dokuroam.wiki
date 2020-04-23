@@ -47,7 +47,7 @@ $tlp = $this->getParam('value');
        $form->addHidden($params['name'], $tlp. '');
 ```
 
-### Customize the links in the monthcal plugin
+## Customize the links in the monthcal plugin
 We want the links in the monthcal plugin to apply specific templates for dates and for months. This we can do by exploiting the newpagetemplate plugin.
 
 Line 332 in syntax.php:
@@ -70,7 +70,7 @@ $html .= html_wikilink($data['namespace'] . ':' . $date_prev_month->format('Y') 
 $html .= html_wikilink($data['namespace'] . ':' . $date_next_month->format('Y') . $date_next_month->format('m') . ':', '>>');
 ```
 
-### bibtexbrowser.php
+## bibtexbrowser.php
 
 We need to allow for .txt files, so edit line 327 to
 
