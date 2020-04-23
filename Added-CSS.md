@@ -28,12 +28,19 @@
 }
 ```
 
-#### WRAP elements
-You can use 
+# WRAP elements
+There are several new WRAP elements that you can use.
+
 ```
 <WRAP exclude>
 Some text
 </WRAP>
 ```
-
 to avoid the text from showing up in transclusions. The text is replaced by a simple "...". To hide it completely, use exclude_totally instead.
+
+```
+<WRAP nopandoc>
+Some text
+</WRAP>
+```
+will remove the sections before the text is processed by pandoc. You cannot have other classes inbetween WRAP and nopandoc. The same goes for <WRAP yaml> that defines the YAML section.
