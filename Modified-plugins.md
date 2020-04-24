@@ -40,6 +40,34 @@ In sum, these allows you to to use "blinks" in the same way as "tagtopic" or "na
 ```
 Only pages in the current namespace tagged with [includetag] are included. The tag is to avoid recursion, and it may be a bad idea having the same tag on the backlinks and the page containing the include. Eg., you should only use the tag note on notes, an notetopic on note topics and only include those with tag note in the note topics. If there are no backlinks yet, notes:dummy is included.
 
+## Include specified WRAP sections
+Now you can use the include plugin to transclude only text within a specified WRAP element.
+```
+{{WRAP>[pageid]#[WRAP class]&[flags]}}
+```
+will transclude all text within <WRAP [WRAP class]> in [pageid]. You may have several instances of WRAP;
+```
+<WRAP test>
+Some text
+</WRAP>
+with some text in between
+<WRAP test>
+before a list
+
+  * a
+  * b
+
+</WRAP>
+```
+will be displayed as
+```
+Some text
+before a list
+
+  * a
+  * b
+```
+
 ## Allow wikification of hidden fields in the bureaucracy plugin
 
 To make the note field in the sidebar properly link back to the page from which the note was made, I added a hidden field. However, we need the bureaucracy plugin to render the content of the hidden field as wikitext. In fieldhidden.php (line 28):
