@@ -44,3 +44,5 @@ Some text
 </WRAP>
 ```
 will remove the sections before the text is processed by pandoc. You cannot have other classes inbetween WRAP and nopandoc. The same goes for <WRAP yaml> that defines the YAML section.
+
+I have modified the include plugin so that you can choose to include only text within a specified WRAP class in a page. Use `{{WRAP>[pageid]#[WRAP class]&[flags]}}`
