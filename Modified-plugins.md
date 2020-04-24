@@ -18,7 +18,7 @@ case 'blinks':
             @require_once(DOKU_INC.'inc/fulltext.php');
             $pagearrays = ft_backlinks($page,true);
             $this->taghelper =& plugin_load('helper', 'tag');
-            $tags = $this->taghelper->getTopic('notes', null, 'note');
+            $tags = $this->taghelper->getTopic(getNS($parent_id), null, $sect);
             foreach ($tags as $tag){
                 $tagss[] = $tag['id'];
             }
@@ -34,7 +34,11 @@ case 'blinks':
             break;
 ```
 
-In sum, these allows you to to use "blinks" in the same way as "tagtopic" or "namespace". Only pages in namespace "notes" tagged with "note" are included. The tag is to avoid recursion. You should therefore not use the blinks in pages tagged with "notes". If there are no backlinks yet, notes:dummy is included.
+In sum, these allows you to to use "blinks" in the same way as "tagtopic" or "namespace". The syntax is 
+```
+{{blinks>[pagename]#[includetag]&[flags]}}
+```
+Only pages in the current namespace tagged with [includetag] are included. The tag is to avoid recursion, and it may be a bad idea having the same tag on the backlinks and the page containing the include. Eg., you should only use the tag note on notes, an notetopic on note topics and only include those with tag note in the note topics. If there are no backlinks yet, notes:dummy is included.
 
 ## Allow wikification of hidden fields in the bureaucracy plugin
 
