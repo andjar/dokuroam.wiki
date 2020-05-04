@@ -79,6 +79,16 @@ $tlp = $this->getParam('value');
        $form->addHidden($params['name'], $tlp. '');
 ```
 
+## Make the bureaucracy plugin redirect you
+
+The bureaucracy plugin usually shows you a thank you page with a link to the new page, which adds an extra click. Now, you are redirected directly to the new page. On line 364 in helper/actiontemplate.php I have added:
+
+```php
+$html = '<meta http-equiv="refresh" content="0; URL=' . "'" . 'doku.php?id=' . ($pages[0]) . "'" . '" />';
+```
+
+and much of the buildThankYouPage function can be removed.
+
 ## Customize the links in the monthcal plugin
 We want the links in the monthcal plugin to apply specific templates for dates and for months. This we can do by exploiting the newpagetemplate plugin.
 
