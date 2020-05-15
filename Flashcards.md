@@ -2,7 +2,8 @@
 
 You use this syntax on you page:
 
-`<WRAP flashit>
+```
+<WRAP flashit>
 <WRAP question>
 This is a question.
 </WRAP>
@@ -12,4 +13,5 @@ This is an answer
 <WRAP moreinfo>
 This is more info
 </WRAP>
-</WRAP>`
+</WRAP>
+```
